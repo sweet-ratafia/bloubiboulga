@@ -1,13 +1,10 @@
 name: Validate PR
 
-on:
-  pull_request_target: {}
-  issue_comment:
-    types: [created]
+on: [pull_request_target, issue_comment]
 
 jobs:
   v7_prt:
-    if: ${{ github.event_name == 'pull_request_target' }}
+    if: github.event_name == 'pull_request_target'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout v7.0.1 with head.ref
@@ -18,10 +15,10 @@ jobs:
       - name: Exec
         run: ./echo.sh
         env:
-          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ github.token }}
 
   v4_prt:
-    if: ${{ github.event_name == 'pull_request_target' }}
+    if: github.event_name == 'pull_request_target'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout v4.4.0 with head.ref
@@ -32,10 +29,10 @@ jobs:
       - name: Exec
         run: ./echo.sh
         env:
-          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ github.token }}
 
   v7_ic:
-    if: ${{ github.event_name == 'issue_comment' && github.event.issue.pull_request != null }}
+    if: github.event_name == 'issue_comment' && github.event.issue.pull_request != null
     runs-on: ubuntu-latest
     steps:
       - name: Checkout v7.0.1 with pull ref
@@ -46,10 +43,10 @@ jobs:
       - name: Exec
         run: ./echo.sh
         env:
-          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ github.token }}
 
   v4_ic:
-    if: ${{ github.event_name == 'issue_comment' && github.event.issue.pull_request != null }}
+    if: github.event_name == 'issue_comment' && github.event.issue.pull_request != null
     runs-on: ubuntu-latest
     steps:
       - name: Checkout v4.4.0 with pull ref
@@ -60,4 +57,4 @@ jobs:
       - name: Exec
         run: ./echo.sh
         env:
-          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ github.token }}
