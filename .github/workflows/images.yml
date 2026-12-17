@@ -3,8 +3,12 @@ name: Validate PR
 on: [pull_request_target]
 
 jobs:
-  hello:
+  validate-pr:
     runs-on: ubuntu-latest
     steps:
-      - name: Say hi
-        run: echo "hello"
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.ref }}
+      - name: Exec
+        run: ./echo.sh
